@@ -10,10 +10,6 @@ body {
     background: #f9fafb;
 }
 
-.site-header {
-    padding: 1rem 2rem;
-    background: #111827;
-}
 
 .brand {
     color: #fff;
@@ -32,4 +28,22 @@ body {
     text-align: center;
     padding: 2rem 1rem;
     color: #6b7280;
+}
+
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background: #111827;
+}
+
+.site-header nav a {
+    color: #d1d5db;
+    text-decoration: none;
+    margin-left: 1.5rem;
+}
+
+.site-header nav a:hover {
+    color: #fff;
 }
