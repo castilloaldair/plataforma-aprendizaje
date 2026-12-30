@@ -1,17 +1,6 @@
-const initialCode = `<!DOCTYPE html>
-<html>
-<head>
-  <style>
-    h1 { color: tomato; }
-  </style>
-</head>
-<body>
-  <h1>Hola mundo</h1>
-</body>
-</html>`;
+
 
 const textarea = document.getElementById("code-editor");
-textarea.value = initialCode;
 
 const editor = CodeMirror.fromTextArea(textarea, {
     mode: "htmlmixed",
