@@ -22,8 +22,16 @@ const editor = CodeMirror.fromTextArea(textarea, {
     autoCloseBrackets: false,
 });
 
-// Por ahora solo confirmamos que funciona; en el siguiente issue
-// usaremos este evento para actualizar la vista previa.
+const preview = document.getElementById("preview");
+
+function updatePreview() {
+    preview.srcdoc = editor.getValue();
+}
+
+let timer;
 editor.on("change", () => {
-    console.log("Código actualizado:", editor.getValue().length, "caracteres");
+    clearTimeout(timer);
+    timer = setTimeout(updatePreview, 300);
 });
+
+updatePreview();

@@ -47,3 +47,7 @@ body {
 .site-header nav a:hover {
     color: #fff;
 }
+
+.container.wide {
+    max-width: 1400px;
+}

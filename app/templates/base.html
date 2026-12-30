@@ -9,20 +9,21 @@
 </head>
 <body>
     <header class="site-header">
-    <a class="brand" href="{{ url_for('main.index') }}">{{ app_name }}</a>
-    <nav>
-        <a href="{{ url_for('main.index') }}">Inicio</a>
-        <a href="{{ url_for('main.editor') }}">Editor</a>
-    </nav>
-</header>
+        <a class="brand" href="{{ url_for('main.index') }}">{{ app_name }}</a>
+        <nav>
+            <a href="{{ url_for('main.index') }}">Inicio</a>
+            <a href="{{ url_for('main.editor') }}">Editor</a>
+        </nav>
+    </header>
 
-    <main class="container">
+    <main class="container {% block main_class %}{% endblock %}">
         {% block content %}{% endblock %}
     </main>
 
     <footer class="site-footer">
         <p>&copy; {{ app_name }}</p>
     </footer>
+
     {% block scripts %}{% endblock %}
 </body>
 </html>

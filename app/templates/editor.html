@@ -2,6 +2,8 @@
 
 {% block title %}Editor{% endblock %}
 
+{% block main_class %}wide{% endblock %}
+
 {% block head %}
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/dracula.min.css">
@@ -9,8 +11,22 @@
 {% endblock %}
 
 {% block content %}
-    <h1>Editor de código</h1>
-    <textarea id="code-editor"></textarea>
+    <section class="workspace">
+        <div class="task-panel">
+            <h2>Paso actual</h2>
+            <p>Aquí aparecerán las instrucciones de cada paso del proyecto.</p>
+        </div>
+
+        <div class="pane editor-pane">
+            <div class="pane-header">Código</div>
+            <textarea id="code-editor"></textarea>
+        </div>
+
+        <div class="pane preview-pane">
+            <div class="pane-header">Vista previa</div>
+            <iframe id="preview" title="Vista previa" sandbox="allow-scripts"></iframe>
+        </div>
+    </section>
 {% endblock %}
 
 {% block scripts %}
