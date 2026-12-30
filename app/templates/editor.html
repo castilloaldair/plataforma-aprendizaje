@@ -13,13 +13,24 @@
 {% block content %}
     <section class="workspace">
         <div class="task-panel">
-            <h2>Paso actual</h2>
-            <p>Aquí aparecerán las instrucciones de cada paso del proyecto.</p>
-        </div>
+    <p class="task-meta">{{ project.title }} · Paso {{ step.number }} de {{ total_steps }}</p>
+    <h2>{{ step.title }}</h2>
+    <p>{{ step.instructions }}</p>
+    <div class="task-nav">
+        {% if has_prev %}
+            <a class="button secondary" href="{{ url_for('main.step', slug=project.slug, number=step.number - 1) }}">← Anterior</a>
+        {% endif %}
+        {% if has_next %}
+            <a class="button" href="{{ url_for('main.step', slug=project.slug, number=step.number + 1) }}">Siguiente →</a>
+        {% else %}
+            <span class="task-done">¡Proyecto completado!</span>
+        {% endif %}
+    </div>
+</div>
 
         <div class="pane editor-pane">
             <div class="pane-header">Código</div>
-            <textarea id="code-editor"></textarea>
+            <textarea id="code-editor">{{ step.starter_code }}</textarea>
         </div>
 
         <div class="pane preview-pane">
